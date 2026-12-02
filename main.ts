@@ -19,6 +19,15 @@ function main(): void {
   if (!/\S/.test(text)) {
     throw new Error("boss name must not be only whitespace");
   }
+  // The entry is the name and nothing else: one line, no line breaks.
+  if (/[\r\n]/.test(text)) {
+    throw new Error("boss name must be a single line");
+  }
+  // A boss name is short: one to five words, so it reads as a name.
+  const words = text.split(/\s+/).filter(Boolean);
+  if (words.length < 1 || words.length > 5) {
+    throw new Error(`boss name must be 1-5 words, got ${words.length}`);
+  }
 
   const entryPath = join(outDir, "entry.txt");
   writeFileSync(entryPath, text, "utf8");
